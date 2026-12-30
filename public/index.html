@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZZzzzzNN のポートフォリオ</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--ink:#f5f5f5;--sub:#a8a8a8;--line:#333;--weed:#fff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.8 "Zen Kaku Gothic New",sans-serif}
+main{max-width:40rem;margin:0 auto;padding:3.5rem 1.25rem}
+h1{font:800 clamp(2rem,9vw,3rem)/1.3 "Bricolage Grotesque",sans-serif;margin:0 0 .5rem}
+h2{font-size:1.25rem;margin:3.5rem 0 .5rem}
+ul{list-style:none;margin:0;padding:0}
+li{padding:1rem 0;border-bottom:1px solid var(--line)}
+li b{display:block;font-size:1.1rem}
+li small{color:var(--sub);font-size:.9rem}
+a{color:var(--weed);font-weight:700;margin-right:1.5rem;display:inline-block}
+a:focus-visible{outline:3px solid var(--weed);outline-offset:3px}
+[hidden]{display:none!important}
+button,input{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:6px;padding:.35rem .8rem;margin:.25rem .25rem 0 0}
+button{cursor:pointer}
+.del,.ed,.lk input{display:none}.editing .del,.editing .ed{display:inline-block}
+.lk{display:inline-block}.editing .lk{display:block;margin:.5rem 0}.editing .lk a{display:none}.editing .lk input{display:block;box-sizing:border-box;width:100%}
+.lk a{overflow-wrap:anywhere}
+[contenteditable="plaintext-only"]{outline:1px dashed var(--weed);min-height:1.5em}
+footer{margin-top:4rem;text-align:right}
+h1{width:fit-content}
+body.intro nav,body.intro main>:not(h1){opacity:0!important;animation:none!important;transition:none;pointer-events:none}
+body.intro h1{opacity:0}
+body.reveal nav,body.reveal main>:not(h1){animation:in .9s ease-out both}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .6s,transform .6s}.rv.seen{opacity:1;transform:none}
+textarea{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:6px;padding:.35rem .8rem}
+textarea,#ptitle,#cname,#pname{display:block;box-sizing:border-box;width:100%;margin:.4rem 0}
+#pform{width:100%}article{padding:1rem 0;border-bottom:1px solid var(--line)}article h3{margin:0}#clist p,#plist p{white-space:pre-wrap;overflow-wrap:anywhere;margin:.3rem 0}.when{color:var(--sub);font-size:.85rem}
+.md{contain:paint;overflow:auto;overflow-wrap:anywhere}
+.md h1{font:700 1.5rem/1.4 "Zen Kaku Gothic New",sans-serif;color:inherit;margin:1rem 0 .3rem;animation:none}.md h2{margin:1rem 0 .3rem}
+.md ul{list-style:disc}.md ul,.md ol{padding-left:1.4rem}.md li{padding:0;border:0}
+.md pre{overflow-x:auto;border:1px solid var(--line);border-radius:6px;padding:.6rem}.md img{max-width:100%}
+.md table{border-collapse:collapse;display:block;overflow-x:auto}.md th,.md td{border:1px solid var(--line);padding:.2rem .6rem}
+.md blockquote{margin:.5rem 0;padding-left:.8rem;border-left:3px solid var(--line);color:var(--sub)}
+#preview{border:1px dashed var(--line);border-radius:6px;padding:0 .8rem;min-height:3rem;margin-bottom:.5rem}
+#misc:empty::after{content:"まだ書かれていません。";color:var(--sub)}
+#misc span{display:block;min-height:1.5em;overflow-wrap:anywhere}
+article .when{display:block;text-align:right;color:var(--sub);opacity:.7;font-size:.72rem}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;justify-content:safe center;overflow-x:auto;white-space:nowrap;background:rgba(0,0,0,.85);border-bottom:1px solid var(--line)}
+nav a{margin:0;padding:.6rem .8rem;text-decoration:none;font-size:.9rem}
+nav a.brand{position:sticky;left:0;margin-right:auto;background:#000;font:800 1rem/1.8 "Bricolage Grotesque",sans-serif;text-shadow:0 0 12px rgba(255,255,255,.6)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#000;z-index:10}
+h2{scroll-margin-top:3.5rem}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+#works li img{display:block;max-width:100%;border-radius:8px;margin:.5rem 0}
+body.intro{overflow:hidden}body.intro h1{position:relative;z-index:6}
+body.intro::after{content:"タップでスキップ";position:fixed;left:0;right:0;bottom:calc(1.5rem + env(safe-area-inset-bottom,0px));text-align:center;color:var(--sub);font-size:.75rem;z-index:6}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+#about{white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.8em}
+#about:empty::before{content:"準備中です。";color:var(--sub)}
+.editing #about:empty::before{content:"始めたきっかけ、よく使う言語、これから作りたいものなど"}
+a.row{display:block;margin:0;font-size:1.1rem;overflow-wrap:anywhere}article>h2{margin:0 0 .5rem}
+body[data-view="blog"] main>:not(#blogview):not(footer),body[data-view="post"] main>:not(#blogview):not(footer){display:none}
+body[data-view="post"] #blogview>h2,body[data-view="post"] #pform,body[data-view="post"] .tohome,body:not([data-view="post"]) .tolist{display:none!important}
+#more,.more{display:block;margin:1rem auto}
+#clist ul,#plist ul{padding-left:1rem;border-left:2px solid var(--line)}#clist ul li:last-child,#plist ul li:last-child{border:0}
+button.vote{font-size:.85rem;padding:.15rem .6rem}button[aria-pressed="true"]{background:#fff;color:#000}
+#works:empty::after,#links:empty::after{content:"まだ何もありません。";color:var(--sub)}
+@keyframes in{from{opacity:0;transform:translateY(16px)}}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+h1{letter-spacing:.08em;text-shadow:0 0 18px rgba(255,255,255,.6)}
+@media (prefers-reduced-motion:reduce){body.intro main>:not(h1){animation:none}.rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<script>if((!location.hash||location.hash==="#top")&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)){document.body.className="intro";window.introGuard=setTimeout(()=>document.body.classList.remove("intro"),9000)}</script>
+<nav aria-label="メニュー"><a class="brand" href="#top">ZZzzzzNN</a><a href="#s-about">自己紹介</a><a href="#s-works">作品</a><a href="#s-misc">どうでもいいこと</a><a href="#blog">ブログ</a><a href="#s-comments">コメント</a><a href="#s-links">リンク</a></nav>
+<main>
+<h1>ZZzzzzNN</h1>
+<script>try{const n=localStorage.getItem("siteName");if(n)document.querySelector("h1").textContent=window.siteName=n}catch(e){}</script>
+
+<h2 id="s-about">自己紹介</h2>
+<div id="about"></div>
+
+<h2 id="s-works">作っているもの</h2>
+<ul id="works"></ul>
+
+<button type="button" class="ed" id="add">＋ 作品を追加</button>
+
+<h2 id="s-misc">どうでもいいこと</h2>
+<ul id="misc"></ul>
+<button type="button" class="ed" id="addmisc">＋ どうでもいいことを追加</button>
+
+<h2 id="s-blog">ブログ</h2>
+<a class="go" href="#blog">ブログ一覧へ →</a>
+<section id="blogview" hidden>
+<a class="go tohome" href="#top">← ホームへ</a><a class="go tolist" href="#blog">← ブログ一覧へ</a>
+<h2>ブログ</h2>
+<div class="ed" id="pform"><input id="ptitle" maxlength="100" placeholder="タイトル" aria-label="タイトル"><div id="bar"><button type="button" id="imgbtn">画像を追加</button><button type="button" data-a="## ">見出し</button><button type="button" data-a="**" data-z="**">太字</button><button type="button" data-a="- ">箇条書き</button><button type="button" data-a="[" data-z="](https://)">リンク</button><button type="button" data-a="```&#10;" data-z="&#10;```">コード</button></div>
+<textarea id="pbody" rows="10" maxlength="20000" placeholder="本文（Markdownで書けます）" aria-label="本文"></textarea>
+<span class="when">プレビュー</span><div id="preview"></div><button type="button" id="publish">記事を投稿</button></div>
+<div id="posts"></div>
+<button type="button" id="more" hidden>もっと見る</button>
+<p id="bmsg" role="status">読み込んでいます…</p>
+<div id="pcomments" hidden>
+<h2>この記事へのコメント</h2>
+<input id="pname" maxlength="30" placeholder="名前（空なら「名無し」）" aria-label="名前">
+<textarea id="ptext" rows="3" maxlength="500" placeholder="コメント" aria-label="この記事へのコメント"></textarea>
+<button type="button" id="psend" disabled>送る</button>
+<p id="pmsg" role="status"></p>
+<ul id="plist"></ul>
+<button type="button" id="pcmore" class="more" hidden>もっと見る</button>
+</div>
+</section>
+
+<h2 id="s-comments">コメント</h2>
+<input id="cname" maxlength="30" placeholder="名前（空なら「名無し」）" aria-label="名前">
+<textarea id="ctext" rows="3" maxlength="500" placeholder="コメント" aria-label="コメント"></textarea>
+<button type="button" id="send" disabled>送る</button>
+<p id="cmsg" role="status">読み込んでいます…</p>
+<ul id="clist"></ul>
+<button type="button" id="cmore" class="more" hidden>もっと見る</button>
+
+<h2 id="s-links">リンク</h2>
+<div id="links"></div>
+<button type="button" class="ed" id="addlink">＋ リンクを追加</button>
+<footer>
+<div id="tools" hidden><button type="button" id="save">保存</button><button type="button" id="cancel">やめる</button></div>
+<div id="gate" hidden><input type="password" id="pw" aria-label="パスワード" placeholder="パスワード"><button type="button" id="ok">開く</button></div>
+<p id="msg" role="status"></p>
+<button type="button" id="open">編集</button>
+</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.0/dist/purify.min.js"></script>
+<script src="shim.js"></script>
+<script>
+const $=i=>document.getElementById(i),list=$("works"),links=$("links");
+let db=null,ready=false,editing=false,before;
+const el=(tag,props)=>Object.assign(document.createElement(tag),props);
+const mode=e=>e.contentEditable=editing?"plaintext-only":"false";
+const ok=u=>/^https:\/\/\S+$/.test(u);
+const btn=(text,cls,fn)=>el("button",{type:"button",textContent:text,className:cls,onclick:fn});
+function link(v){
+  const box=el("div",{className:"lk"}),a=el("a",{target:"_blank",rel:"noopener"});
+  const n=el("input",{className:"n",value:v.n||"",placeholder:"表示名（省略できます）"});
+  const u=el("input",{className:"u",type:"url",value:v.u||"",placeholder:"https://…"});
+  const show=()=>{const url=u.value.trim();a.hidden=!ok(url);if(ok(url))a.href=url;a.textContent=n.value.trim()||url};
+  n.oninput=u.oninput=show;show();
+  box.append(a,n,u,btn("このURLを削除","del",()=>box.remove()));return box;
+}
+function fav(t){
+  const li=el("li"),x=el("span",{textContent:t});mode(x);
+  li.append(x,btn("削除","del",()=>li.remove()));return li;
+}
+const readFavs=id=>[...$(id).children].map(li=>li.firstChild.textContent.trim()).filter(Boolean);
+function pick(done){
+  const i=el("input",{type:"file",accept:"image/*"});
+  i.onchange=()=>i.files[0]&&done(i.files[0]);i.click();
+}
+async function shrink(f){
+  if(!/jpeg|png|webp/.test(f.type)||!window.createImageBitmap)return f;
+  const m=await createImageBitmap(f),k=Math.min(1,1600/Math.max(m.width,m.height));
+  const c=el("canvas",{width:Math.round(m.width*k),height:Math.round(m.height*k)});
+  c.getContext("2d").drawImage(m,0,0,c.width,c.height);
+  return new Promise(r=>c.toBlob(r,f.type==="image/jpeg"?"image/jpeg":"image/png",.85));
+}
+async function upload(f){
+  const a=window.claude&&await claude.use("assets");
+  if(!a)throw new Error("unavailable");
+  return (await a.upload(await shrink(f))).id;
+}
+function item(w){
+  const li=el("li"),b=el("b",{textContent:w.t}),d=el("small",{textContent:w.d}),urls=el("div",{className:"urls"});
+  urls.append(...(w.u||[]).map(link));mode(b);mode(d);
+  const img=el("img",{alt:w.t,hidden:true});
+  const setImg=id=>{li.dataset.img=id||"";img.hidden=!/^[\w-]+$/.test(id||"");if(!img.hidden)img.src="/_blob/"+id};setImg(w.img);
+  const add=btn("画像を選ぶ","ed",()=>pick(async f=>{
+    add.textContent="アップロード中…";
+    try{setImg(await upload(f));add.textContent="画像を選ぶ"}catch(e){add.textContent="失敗しました。もう一度選ぶ"}
+  }));
+  li.append(b,d,img,add,btn("画像を外す","del",()=>{setImg("");img.hidden=true}),urls,btn("＋ URLを追加","ed",()=>urls.append(link({}))),btn("この作品を削除","del",()=>li.remove()));
+  return li;
+}
+const readLinks=root=>[...root.children].map(x=>({n:x.querySelector(".n").value.trim(),u:x.querySelector(".u").value.trim()})).filter(x=>x.u);
+const read=()=>({name:readName(),about:($("about").innerText??$("about").textContent).trim(),links:readLinks(links),misc:readFavs("misc"),works:[...list.children].map(li=>({t:li.querySelector("b").textContent.trim(),d:li.querySelector("small").textContent.trim(),u:readLinks(li.querySelector(".urls")),img:li.dataset.img||""}))});
+const DEF=[];
+function applyName(n){
+  window.siteName=n;
+  try{localStorage.setItem("siteName",n)}catch(e){}
+  if(!document.body.classList.contains("intro"))document.querySelector("h1").textContent=n;
+  document.querySelector("nav .brand").textContent=n;
+  document.title=n+" のポートフォリオ";
+}
+const readName=()=>(window.siteName&&document.body.classList.contains("intro")?window.siteName:document.querySelector("h1").textContent).replace(/\s+/g," ").trim().slice(0,30)||"ZZzzzzNN";
+function render(v){
+  if(v.name)applyName(v.name);
+  $("about").textContent=v.about||"";
+  list.replaceChildren(...v.works.map(item));
+  links.replaceChildren(...(v.links||DEF).map(link));
+  $("misc").replaceChildren(...(v.misc||[...(v.likes||[]),...(v.wants||[])]).map(fav));
+}
+function toggle(on){
+  editing=on;document.body.classList.toggle("editing",on);
+  mode($("about"));mode(document.querySelector("h1"));
+  if(!on)applyName(readName());document.querySelectorAll("#works b,#works small,#misc span").forEach(mode);
+  $("tools").hidden=!on;$("open").hidden=on;$("gate").hidden=true;
+}
+render({works:[...list.children].map(li=>({t:li.querySelector("b").textContent,d:li.querySelector("small").textContent}))});
+try{const c=localStorage.getItem("site");if(c)render(JSON.parse(c))}catch(e){}
+const loading=(async()=>{
+  db=window.claude&&await claude.use("db");
+  if(!db)return;
+  const snap=await db.doc("site/main").get();
+  if(editing)return;
+  if(snap.exists)render(snap.data());
+  ready=true;
+})().catch(()=>{});
+const say=t=>$("msg").textContent=t;
+$("open").onclick=()=>{$("gate").hidden=!$("gate").hidden;say("");$("pw").focus()};
+async function login(){
+  const typed=$("pw").value.normalize("NFKC").replace(/\s/g,"");
+  const res=await fetch("/api/login",{method:"POST",body:typed}).catch(()=>null);
+  if(!res||!res.ok)return say(res&&res.status===401?"パスワードが違います（入力は"+typed.length+"文字）。":res&&res.status===503?"サーバーに ADMIN_PASSWORD が届いていません。環境変数を確認して再デプロイしてください。":res&&res.status===404?"サーバー処理の部品が見つかりません。":"ログインできません（"+(res?res.status:"通信エラー")+"）。");
+  say("開いています…");
+  await Promise.race([loading,new Promise(r=>setTimeout(r,4000))]);
+  if(editing)return;
+  $("pw").value="";before=read();toggle(true);
+  say(ready?"編集できます。終わったら「保存」を押してください。":"編集できます。ただし共有の保存先につながっていないため、保存はこのブラウザの中だけになります。");
+}
+$("ok").onclick=login;
+$("pw").onkeydown=e=>{if(e.key==="Enter")login()};
+$("addmisc").onclick=()=>$("misc").append(fav("どうでもいいこと"));
+$("add").onclick=()=>list.append(item({t:"新しい作品",d:"説明"}));
+$("addlink").onclick=()=>links.append(link({}));
+$("cancel").onclick=()=>{toggle(false);render(before);say("")};
+$("save").onclick=async()=>{
+  const v=read();
+  if([...v.links,...v.works.flatMap(w=>w.u)].some(x=>!ok(x.u)))return say("URLは https:// から始まる形で、空白を入れずに書いてください。");
+  $("save").disabled=true;
+  try{
+    if(ready)await db.doc("site/main").set(v);else localStorage.setItem("site",JSON.stringify(v));
+    toggle(false);say(ready?"保存しました。":"このブラウザの中にだけ保存しました。");
+  }catch(e){say("保存できませんでした。ページを開き直して、もう一度試してください。")}
+  $("save").disabled=false;
+};
+(()=>{
+  const c=el("canvas",{id:"sky"});c.setAttribute("aria-hidden","true");document.body.append(c);
+  const g=c.getContext("2d");if(!g)return;
+  const still=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+  let w=0,h=0,stars=[],shot=null,last=0;
+  function size(){
+    const r=Math.min(window.devicePixelRatio||1,2),changed=w!==innerWidth;
+    w=innerWidth;h=innerHeight;c.width=w*r;c.height=h*r;g.setTransform(r,0,0,r,0,0);
+    if(changed)stars=Array.from({length:Math.min(170,w*h/5500|0)},()=>({x:Math.random()*w,y:Math.random()*h,z:.2+Math.random()*.8,p:Math.random()*6}));
+  }
+  function draw(t){
+    const dt=Math.min((t-last)/1000,.05);last=t;
+    g.clearRect(0,0,w,h);g.fillStyle="#fff";
+    const near=[];
+    for(const s of stars){
+      if(!still){s.x=(s.x+12*s.z*dt)%w;s.y=(s.y-18*s.z*dt+h)%h}
+      const y=((s.y-(still?0:scrollY*s.z*.3))%h+h)%h;
+      g.globalAlpha=.3+.6*Math.abs(Math.sin(t/900+s.p));
+      g.beginPath();g.arc(s.x,y,s.z*1.8,0,7);g.fill();
+      if(s.z>.55)near.push([s.x,y]);
+    }
+    g.strokeStyle="#fff";g.lineWidth=.7;
+    near.forEach(([x,y],i)=>{for(let j=i+1;j<near.length;j++){
+      const d=Math.hypot(x-near[j][0],y-near[j][1]);
+      if(d<100){g.globalAlpha=(1-d/100)*.3;g.beginPath();g.moveTo(x,y);g.lineTo(...near[j]);g.stroke()}
+    }});
+    if(!shot&&!still&&Math.random()<dt*.4)shot={x:Math.random()*w*.8,y:Math.random()*h*.5,age:0};
+    if(shot){
+      shot.age+=dt;shot.x+=650*dt;shot.y+=280*dt;
+      g.lineWidth=2;
+      for(let i=0;i<8;i++){g.globalAlpha=(1-i/8)*Math.max(0,1-shot.age);g.beginPath();g.moveTo(shot.x-i*14,shot.y-i*6);g.lineTo(shot.x-(i+1)*14,shot.y-(i+1)*6);g.stroke()}
+      if(shot.age>1)shot=null;
+    }
+    g.globalAlpha=1;
+    if(!still)requestAnimationFrame(draw);
+  }
+  size();addEventListener("resize",()=>{size();if(still)draw(0)});
+  if(still)draw(0);else requestAnimationFrame(draw);
+})();
+let editId=null,editAt=0,shown=5;
+const opened=new Set();
+function limit(){
+  const all=[...$("posts").children];
+  all.forEach((a,i)=>a.hidden=i>=shown);
+  $("more").hidden=all.length<=shown;
+}
+new MutationObserver(limit).observe($("posts"),{childList:true});
+$("more").onclick=()=>{shown+=5;limit()};
+function md(text){
+  const d=el("div",{className:"md"});
+  if(!window.marked||!window.DOMPurify){d.textContent=text;d.style.whiteSpace="pre-wrap";return d}
+  d.innerHTML=DOMPurify.sanitize(marked.parse(String(text),{breaks:true,gfm:true}),{FORBID_TAGS:["style","form","button","textarea","select"],FORBID_ATTR:["style","class","id","name","color","bgcolor"]});
+  d.querySelectorAll("input").forEach(i=>i.type==="checkbox"?i.disabled=true:i.remove());
+  d.querySelectorAll("a").forEach(a=>{a.target="_blank";a.rel="noopener";if(!/^https:/.test(a.getAttribute("href")||""))a.removeAttribute("href")});
+  return d;
+}
+async function addImage(f){
+  const t=$("pbody");$("bmsg").textContent="画像をアップロード中…";
+  try{
+    const id=await upload(f);
+    t.setRangeText("\n![画像](/_blob/"+id+")\n",t.selectionStart,t.selectionEnd,"end");preview();
+    $("bmsg").textContent="画像を入れました。";
+  }catch(e){$("bmsg").textContent="画像を追加できませんでした。「編集」で解錠し直してください。"}
+}
+$("imgbtn").onclick=()=>pick(addImage);
+for(const [type,key] of [["paste","clipboardData"],["drop","dataTransfer"]])$("pbody").addEventListener(type,e=>{
+  const f=[...(e[key]?.files||[])].find(x=>x.type.startsWith("image/"));
+  if(f){e.preventDefault();addImage(f)}
+});
+const preview=()=>$("preview").replaceChildren(md($("pbody").value));
+$("pbody").oninput=preview;
+$("bar").onclick=e=>{
+  const x=e.target.dataset;if(!x.a)return;
+  const t=$("pbody"),i=t.selectionStart,j=t.selectionEnd,z=x.z||"";
+  const nl=(x.a==="## "||x.a==="- "||x.a.startsWith("```"))&&i>0&&t.value[i-1]!=="\n"?"\n":"";
+  t.setRangeText(nl+x.a+(t.value.slice(i,j)||"文字")+z,i,j,"end");t.focus();preview();
+};
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const when=t=>new Date(t).toLocaleString("ja-JP",{dateStyle:"medium",timeStyle:"short"});
+const fullDate=t=>new Date(t).toLocaleString("ja-JP",{year:"numeric",month:"long",day:"numeric",weekday:"short",hour:"2-digit",minute:"2-digit"});
+function remover(path,msg){
+  const x=btn("削除","del",async()=>{
+    if(x.textContent==="削除"){x.textContent="本当に削除する";return}
+    try{for(const q of [].concat(typeof path==="function"?path():path))await db.doc(q).delete()}catch(e){$(msg).textContent="削除できませんでした。"}
+  });return x;
+}
+let posts=[],loaded=false,comments=[],cloaded=false,curPost="";
+const shownC={clist:3,plist:3};
+const postId=()=>location.hash.startsWith("#post-")?location.hash.slice(6):"";
+const nodes=new Map();
+let votes=[],uid=null,vready=false,queue=Promise.resolve();
+const mine=()=>(votes.find(d=>d.u===uid)||{}).v||{};
+const count=(id,x)=>votes.filter(d=>d.v&&d.v[id]===x).length;
+const score=c=>count(c.id,1)-count(c.id,-1);
+const rname=el("input",{maxLength:30,placeholder:"名前（空なら「名無し」）"}),rtext=el("textarea",{rows:2,maxLength:500,placeholder:"返信"}),rmsg=el("p");
+const rsend=btn("返信を送る","",async()=>{if(await post(rform.dataset.post,rname,rtext,rmsg,rsend,rform.dataset.top))rform.remove()});
+const rform=el("div");rform.append(rname,rtext,rsend,btn("やめる","",()=>rform.remove()),rmsg);
+function vote(id,x,msg){
+  if(!vready||!uid){$(msg).textContent="投票は、ログインしてページを開くと使えます。";return}
+  const old=mine(),next={...old};
+  if(next[id]===x)delete next[id];else next[id]=x;
+  const put=v=>{votes=votes.filter(d=>d.u!==uid).concat({u:uid,v});renderComments()};
+  put(next);
+  queue=queue.then(()=>db.doc("votes/"+uid).set({u:uid,v:mine()})).catch(()=>{put(old);$(msg).textContent="投票できませんでした。権限がない可能性があります。"});
+}
+function node(v,msg){
+  if(nodes.has(v.id))return nodes.get(v.id);
+  const li=el("li"),sub=el("ul"),good=btn("","vote",()=>vote(v.id,1,msg)),bad=btn("","vote",()=>vote(v.id,-1,msg));
+  const reply=btn("返信","vote",()=>{
+    const top=nodes.get(v.parent||v.id);rform.dataset.top=v.parent||v.id;rform.dataset.post=v.post||"";
+    rtext.value=v.parent?"@"+(v.name||"名無し")+" ":"";rmsg.textContent="";top.li.insertBefore(rform,top.sub);rtext.focus();
+  });
+  li.append(el("b",{textContent:v.name||"名無し"}),el("span",{className:"when",textContent:when(v.at)}),el("p",{textContent:v.text}),good,bad,reply,
+    remover(()=>["comments/"+v.id,...comments.filter(c=>c.parent===v.id).map(c=>"comments/"+c.id)],msg),sub);
+  const n={li,sub,good,bad};nodes.set(v.id,n);return n;
+}
+function update(v,msg){
+  const n=node(v,msg);
+  for(const [b,x,icon,label] of [[n.good,1,"👍","グッド"],[n.bad,-1,"👎","バッド"]]){
+    b.textContent=icon+" "+count(v.id,x);b.setAttribute("aria-label",label+" "+count(v.id,x));b.setAttribute("aria-pressed",mine()[v.id]===x);
+  }
+  return n;
+}
+function renderComments(){
+  const pid=postId(),had=rform.contains(document.activeElement)&&document.activeElement;
+  if(pid!==curPost){curPost=pid;shownC.plist=3;$("ptext").value="";$("pmsg").textContent="";rform.remove()}
+  for(const [box,msg,key] of [["clist","cmsg",""],["plist","pmsg",pid]]){
+    const tops=comments.filter(c=>!c.parent&&(c.post||"")===key&&(box==="clist"||key)).sort((a,b)=>score(b)-score(a)||b.at-a.at);
+    $(box).replaceChildren(...tops.slice(0,shownC[box]).map(v=>{
+      const n=update(v,msg);
+      n.sub.replaceChildren(...comments.filter(c=>c.parent===v.id).sort((a,b)=>a.at-b.at).map(c=>update(c,msg).li));
+      return n.li;
+    }));
+    if(cloaded)$(msg).textContent=tops.length?"":"まだコメントはありません。";
+    $(box==="clist"?"cmore":"pcmore").hidden=tops.length<=shownC[box];
+  }
+  if(had&&had.isConnected)had.focus({preventScroll:true});
+}
+$("cmore").onclick=()=>{shownC.clist+=10;renderComments()};
+$("pcmore").onclick=()=>{shownC.plist+=10;renderComments()};
+async function post(pid,name,input,msg,button,parent=""){
+  const box=x=>typeof x==="string"?$(x):x;
+  const text=box(input).value.trim(),id=newId();
+  if(!text){box(msg).textContent="コメントを入れてください。";return false}
+  if(!db){box(msg).textContent="保存先につながっていません。";return false}
+  box(button).disabled=true;let ok=true;
+  try{await db.doc("comments/"+id).set({id,post:pid,parent,name:box(name).value.trim(),text,at:Date.now()});box(input).value=""}
+  catch(e){ok=false;box(msg).textContent="送れませんでした。少し待ってから、もう一度送ってください。"}
+  box(button).disabled=false;return ok;
+}
+function row(v){const a=el("article");a.append(el("a",{className:"row",href:"#post-"+v.id,textContent:v.title}));return a}
+function full(v){
+  const a=el("article");
+  a.append(el("h2",{textContent:v.title}),md(v.body),el("span",{className:"when",textContent:"投稿："+fullDate(v.at)+(v.up?"　更新："+fullDate(v.up):"")}),
+    btn("この記事を直す","ed",()=>{editId=v.id;editAt=v.at;$("ptitle").value=v.title;$("pbody").value=v.body;preview();$("publish").textContent="変更を保存";location.hash="blog";setTimeout(()=>$("ptitle").focus(),50)}),
+    remover("posts/"+v.id,"bmsg"));
+  return a;
+}
+function renderPosts(){
+  const one=document.body.dataset.view==="post",v=one&&posts.find(x=>"#post-"+x.id===location.hash);
+  $("pcomments").hidden=!v;
+  $("posts").replaceChildren(...(one?(v?[full(v)]:[]):posts.map(row)));
+  if(loaded)$("bmsg").textContent=one?(v?"":"この記事は見つかりません。"):(posts.length?"":"まだ記事はありません。");
+}
+function route(){
+  renderComments();
+  const h=location.hash.slice(1),view=h==="blog"?"blog":h.startsWith("post-")?"post":"home",prev=document.body.dataset.view;
+  document.body.dataset.view=view;$("blogview").hidden=view==="home";renderPosts();
+  if(view!=="home"||h==="top")window.scrollTo(0,0);
+  else if(prev&&prev!=="home"){const t=$(h);if(t)t.scrollIntoView()}
+}
+addEventListener("hashchange",route);route();
+loading.then(()=>{
+  if(!db){$("bmsg").textContent=$("cmsg").textContent="この開き方では利用できません。ログインしてアーティファクトのページを開いてください。";return}
+  $("send").disabled=false;
+  db.collection("posts").onSnapshot(sn=>{posts=sn.docs.map(d=>d.data()).sort((a,b)=>b.at-a.at);loaded=true;renderPosts()},()=>$("bmsg").textContent="読み込めませんでした。開き直してください。");
+  $("psend").disabled=false;
+  (async()=>{
+    const user=await claude.use("user");uid=user?await user.id():null;
+    if(uid)db.collection("votes").onSnapshot(sn=>{votes=sn.docs.map(d=>d.data());vready=true;renderComments()},()=>{});
+  })().catch(()=>{});
+  db.collection("comments").onSnapshot(sn=>{comments=sn.docs.map(d=>d.data()).sort((a,b)=>b.at-a.at);cloaded=true;renderComments()},()=>$("cmsg").textContent=$("pmsg").textContent="読み込めませんでした。開き直してください。");
+});
+$("publish").onclick=async()=>{
+  const title=$("ptitle").value.trim(),body=$("pbody").value.trim(),id=editId||newId();
+  if(!title||!body)return $("bmsg").textContent="タイトルと本文を入れてください。";
+  if(!db)return $("bmsg").textContent="保存先につながっていません。";
+  $("publish").disabled=true;
+  try{
+    await db.doc("posts/"+id).set({id,title,body,at:editId?editAt:Date.now(),...(editId?{up:Date.now()}:{})});
+    editId=null;$("ptitle").value=$("pbody").value="";preview();$("publish").textContent="記事を投稿";
+  }catch(e){$("bmsg").textContent="投稿できませんでした。「編集」で解錠し直してください。"}
+  $("publish").disabled=false;
+};
+$("send").onclick=()=>post("","cname","ctext","cmsg","send");
+$("psend").onclick=()=>post(postId(),"pname","ptext","pmsg","psend");
+if(window.IntersectionObserver){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("seen");io.unobserve(e.target)}}));
+  const scan=()=>document.querySelectorAll("main>h2,#works li,#misc li,#links,#posts article,#cname,#ctext,#clist li").forEach(e=>{if(!e.classList.contains("rv")){e.classList.add("rv");io.observe(e)}});
+  scan();new MutationObserver(scan).observe(document.querySelector("main"),{childList:true,subtree:true});
+}
+(()=>{
+  const h=document.querySelector("h1"),name=h.textContent;const latest=()=>window.siteName||name;
+  if(!h.animate||(location.hash&&location.hash!=="#top")||(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)){document.body.classList.remove("intro");return}
+  clearTimeout(window.introGuard);document.body.classList.add("intro");
+  const fx=el("canvas",{id:"fx"}),anims=[];let done=false,timer;
+  fx.setAttribute("aria-hidden","true");document.body.append(fx);
+  function finish(){
+    if(done)return;done=true;clearTimeout(timer);anims.forEach(a=>a&&a.cancel&&a.cancel());
+    h.textContent=latest();h.removeAttribute("aria-label");h.style.opacity="";fx.remove();
+    document.body.classList.remove("intro");document.body.classList.add("reveal");
+    setTimeout(()=>document.body.classList.remove("reveal"),1200);
+  }
+  addEventListener("pointerdown",finish,{once:true});addEventListener("keydown",finish,{once:true});
+  function sparks(){
+    const g=fx.getContext("2d");if(!g)return;
+    const W=innerWidth,H=innerHeight,R=Math.hypot(W,H)/2,dpr=Math.min(window.devicePixelRatio||1,2),rnd=Math.random;
+    fx.width=W*dpr;fx.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0);
+    const warp=Array.from({length:240},()=>({a:rnd()*7,r:rnd()*R,v:.4+rnd()}));
+    const bits=Array.from({length:220},()=>({a:rnd()*7,v:200+rnd()*R*2.6,s:1+rnd()*2.5}));
+    let t0,last;
+    function draw(t){
+      if(done)return;
+      if(t0===undefined)t0=last=t;
+      const e=(t-t0)/1000,dt=Math.min((t-last)/1000,.05);last=t;
+      g.clearRect(0,0,W,H);g.save();g.translate(W/2,H/2);g.strokeStyle=g.fillStyle="#fff";
+      if(e<2.4){
+        const sp=.3+e*e*.8;g.lineWidth=1.4;
+        for(const s of warp){
+          s.r+=(s.r+40)*s.v*sp*dt;if(s.r>R)s.r=rnd()*40;
+          const c=Math.cos(s.a),n=Math.sin(s.a),len=s.r*(1+.07*sp);
+          g.globalAlpha=Math.min(1,s.r/R*2)*Math.min(1,(2.4-e)*2);
+          g.beginPath();g.moveTo(c*s.r,n*s.r);g.lineTo(c*len,n*len);g.stroke();
+        }
+      }else{
+        const q=e-2.4;
+        g.globalAlpha=Math.max(0,.55*(1-q/.4));g.fillRect(-W/2,-H/2,W,H);
+        for(let i=0;i<3;i++){
+          const k=q-i*.18;if(k<=0||k>1)continue;
+          g.globalAlpha=1-k;g.lineWidth=6*(1-k)+1;g.beginPath();g.arc(0,0,k*R*1.2,0,7);g.stroke();
+        }
+        const d=(1-Math.exp(-2.4*q))/2.4;
+        g.globalAlpha=Math.max(0,1-q/1.9);
+        for(const b of bits){g.beginPath();g.arc(Math.cos(b.a)*b.v*d,Math.sin(b.a)*b.v*d+90*q*q,b.s,0,7);g.fill()}
+      }
+      g.restore();
+      if(e<4.4)requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+  }
+  Promise.race([document.fonts&&document.fonts.ready,new Promise(r=>setTimeout(r,600))]).then(()=>{
+    if(done)return;
+    const letters=[...name].map(ch=>{const x=el("span",{textContent:ch});x.style.display="inline-block";return x});
+    h.setAttribute("aria-label",name);h.replaceChildren(...letters);
+    const r=h.getBoundingClientRect(),k=Math.min(1.8,innerWidth*.85/r.width);
+    const to="translate("+(innerWidth/2-r.left-r.width/2)+"px,"+(innerHeight/2-r.top-r.height/2)+"px) scale(";
+    h.style.opacity=1;
+    letters.forEach((x,i)=>{
+      const a=i/letters.length*6.28+.5;
+      anims.push(x.animate([{opacity:0,filter:"blur(12px)",transform:"translate("+Math.cos(a)*innerWidth*.6+"px,"+Math.sin(a)*innerHeight*.6+"px) rotate("+(i%2?540:-540)+"deg) scale(4)"},{opacity:1,filter:"blur(0)",transform:"none"}],{duration:800,delay:800+i*110,easing:"cubic-bezier(.2,.9,.25,1.15)",fill:"backwards"}));
+    });
+    const big=to+k+")",glow="0 0 40px #fff,0 0 90px #fff";
+    anims.push(h.animate([{transform:big},{transform:big,offset:.5},{transform:to+k*1.3+")",textShadow:glow,offset:.54},{transform:big,offset:.63},{transform:big,offset:.76},{transform:"none"}],{duration:4700,easing:"ease-in-out",fill:"backwards"}));
+    sparks();
+    timer=setTimeout(finish,4700);
+  });
+})();
+</script>
+<script src="dm.js"></script>
+<script src="account.js"></script>
+</body>
+</html>

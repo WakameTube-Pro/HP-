@@ -121,6 +121,29 @@ export class Store {
       return json({}, 200, fresh ? { "set-cookie": setCookie("visitor", secret, 31536000) } : {});
     }
 
+    // バックアップ（管理者のみ）。DMと訪問者アカウントは含めない
+    if (path === "/api/backup" || path.startsWith("/api/blob/")) {
+      if (!await this.isAdmin(req)) return json({}, 403);
+      const colls = ["site", "posts", "comments", "votes"];
+      if (path.startsWith("/api/blob/")) {
+        const id = path.slice(10), type = req.headers.get("content-type") || "", body = await req.arrayBuffer();
+        if (req.method !== "PUT" || !/^[\w-]{1,64}$/.test(id) || !/^image\/(jpeg|png|webp|gif)$/.test(type) || body.byteLength > 1500000) return json({}, 400);
+        await this.s.put("blob/" + id, { type, body });
+        return json({});
+      }
+      const current = {};
+      for (const c of colls) for (const [k, v] of await this.s.list({ prefix: c + "/" })) current[k] = v;
+      if (req.method === "GET") return json({ data: current });
+      if (req.method !== "POST") return json({}, 405);
+      let data;
+      try { data = JSON.parse(await req.text()).data; } catch { return json({}, 400); }
+      const valid = data && typeof data === "object" && Object.entries(data).every(([k, v]) => /^(site|posts|comments|votes)\/[\w-]{1,64}$/.test(k) && v && typeof v === "object");
+      if (!valid) return json({}, 400);
+      for (const [k, v] of Object.entries(data)) await this.s.put(k, v);
+      for (const k of Object.keys(current)) if (!(k in data)) await this.s.delete(k);
+      return json({});
+    }
+
     const m = path.match(/^\/api\/db\/(site|posts|comments|votes)(?:\/([\w-]{1,64}))?$/);
     if (!m) return json({}, 404);
     const [, coll, id] = m, key = coll + "/" + id;

@@ -258,45 +258,85 @@ $("save").onclick=async()=>{
   const c=el("canvas",{id:"sky"});c.setAttribute("aria-hidden","true");document.body.append(c);
   const g=c.getContext("2d");if(!g)return;
   const still=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
-  const rnd=Math.random,back=el("canvas");
+  const rnd=Math.random;let back=el("canvas"),next=el("canvas"),mixAt=0;
   let w=0,h=0,stars=[],shots=[],last=0,px=-999,py=-999,ox=0,oy=0;
   const glow=(q,x,y,r,a)=>{const f=q.createRadialGradient(x,y,0,x,y,r);f.addColorStop(0,"rgba(255,255,255,"+a+")");f.addColorStop(1,"rgba(255,255,255,0)");q.fillStyle=f;q.fillRect(x-r,y-r,r*2,r*2)};
   // 星雲と天の川は一度だけ描いて、毎回ずらして貼る
-  function paintBack(){
-    back.width=w+80;back.height=h+80;const q=back.getContext("2d"),R=Math.max(w,h);
-    glow(q,w*.85,h*.12,R*.45,.11);glow(q,w*.08,h*.8,R*.5,.08);
-    for(let i=0;i<14;i++){const t=i/13;glow(q,t*w+(rnd()-.5)*80,h*(.82-t*.62)+(rnd()-.5)*80,R*(.08+rnd()*.1),.045)}
+  // 銀河は毎回少し違う形に描き、約1分かけて次の形へ溶けるように移る
+  function paintBack(cv){
+    cv.width=w+80;cv.height=h+80;const q=cv.getContext("2d"),R=Math.max(w,h),top=.76+rnd()*.14,slope=.5+rnd()*.24;
+    glow(q,w*(.7+rnd()*.25),h*(.05+rnd()*.2),R*.45,.11);glow(q,w*(rnd()*.25),h*(.65+rnd()*.25),R*.5,.08);
+    for(let i=0;i<14;i++){const t=i/13;glow(q,t*w+(rnd()-.5)*120,h*(top-t*slope)+(rnd()-.5)*120,R*(.08+rnd()*.1),.045)}
     q.fillStyle="#fff";
-    for(let i=0;i<1100;i++){const t=rnd(),d=(rnd()+rnd()+rnd()-1.5)*Math.min(w,h)*.22;q.globalAlpha=.1+rnd()*.45;const s=rnd()*1.2+.3;q.fillRect(t*(w+80)+d*.4,h*(.82-t*.62)+d,s,s)}
+    for(let i=0;i<1100;i++){const t=rnd(),d=(rnd()+rnd()+rnd()-1.5)*Math.min(w,h)*.22,z=rnd()*1.2+.3;q.globalAlpha=.1+rnd()*.45;q.fillRect(t*(w+80)+d*.4,h*(top-t*slope)+d,z,z)}
   }
   function size(){
     const r=Math.min(window.devicePixelRatio||1,2),changed=w!==innerWidth;
     w=innerWidth;h=innerHeight;c.width=w*r;c.height=h*r;g.setTransform(r,0,0,r,0,0);
-    if(changed){paintBack();stars=Array.from({length:Math.min(190,w*h/5000|0)},()=>({x:rnd()*w,y:rnd()*h,z:.15+rnd()*.85,p:rnd()*6}))}
+    if(changed){paintBack(back);paintBack(next);const n=Math.min(220,w*h/4500|0),cols=Math.ceil(Math.sqrt(n*w/h)),rows=Math.ceil(n/cols);
+      stars=Array.from({length:n},(_,i)=>({x:(i%cols+rnd())*w/cols,y:((i/cols|0)+rnd())*h/rows,z:.15+rnd()**2*.85,p:rnd()*6}))}
   }
+  // うっすら流れる数式
+  const forms=["C = τr","e^(iτ) = 1","∑ 1/n² = τ²/24","∫ e^(−x²) dx = √(τ/2)","E = mc²","iħ ∂ψ/∂t = Ĥψ"];
+  const wrap=(v,n)=>((v%n)+n)%n;
+  function themes(t){
+    const s=t/1000,sy=still?0:scrollY*.12;
+    g.fillStyle="#fff";g.textAlign="center";g.font="italic 14px Georgia,serif";
+    forms.forEach((f,i)=>{
+      const x=wrap(w*(i%2?.72:.28)+s*3,w+200)-100,y=wrap(h*(i+.5)/forms.length-s*4.5-sy,h);
+      g.globalAlpha=.09*Math.max(0,Math.sin(s*.1+i*2.1))+Math.max(0,1-Math.hypot(x-px,y-py)/170)*.25;g.fillText(f,x,y);
+    });
+  }
+  let pa=0;
   function draw(t){
     const dt=Math.min((t-last)/1000,.05);last=t;
     ox+=((px<0?0:(px/w-.5)*24)-ox)*.04;oy+=((py<0?0:(py/h-.5)*24)-oy)*.04;
     g.clearRect(0,0,w,h);g.globalAlpha=1;
-    g.drawImage(back,-40+Math.sin(t/9000)*30-ox*.4,-40+Math.cos(t/11000)*30-oy*.4);
+    let f=still?0:(t-mixAt)/60000;
+    if(f>=1){[back,next]=[next,back];paintBack(next);mixAt=t;f=0}
+    const bx=-40+Math.sin(t/9000)*30-ox*.4,by=-40+Math.cos(t/11000)*30-oy*.4;
+    g.globalAlpha=1-f;g.drawImage(back,bx,by);g.globalAlpha=f;g.drawImage(next,bx,by);
+    themes(t);
     const near=[];
     for(const s of stars){
-      if(!still){s.x=(s.x+12*s.z*dt)%w;s.y=(s.y-18*s.z*dt+h)%h}
-      const x=s.x-ox*s.z,y=((s.y-(still?0:scrollY*s.z*.3)-oy*s.z)%h+h)%h,a=.3+.65*Math.abs(Math.sin(t/900+s.p));
-      if(s.z>.93){
-        g.globalAlpha=1;glow(g,x,y,14,a*.45);
-        g.globalAlpha=a;g.fillStyle="#fff";g.fillRect(x-9,y-.5,18,1);g.fillRect(x-.5,y-9,1,18);
-      }
-      g.globalAlpha=a;g.fillStyle="#fff";g.beginPath();g.arc(x,y,s.z*1.7,0,7);g.fill();
-      if(s.z>.55)near.push([x,y]);
+      // 奥の星はゆっくり、手前の星は速く。少しだけ揺れながら漂う
+      if(!still){s.x=wrap(s.x+(3+15*s.z*s.z)*dt,w);s.y=wrap(s.y-(4+22*s.z*s.z)*dt,h)}
+      const x=s.x+Math.sin(t/2600+s.p*3)*7*s.z-ox*s.z,y=wrap(s.y+Math.cos(t/3100+s.p*2)*6*s.z-(still?0:scrollY*s.z*.3)-oy*s.z,h);
+      const a=.25+.7*(.5+.5*Math.sin(t/(900+s.p*250)+s.p*7))*(.45+.55*s.z);
+      if(s.z>.85){g.globalAlpha=1;glow(g,x,y,4+s.z*7,a*.28)}
+      g.globalAlpha=a;g.fillStyle="#fff";g.beginPath();g.arc(x,y,.35+s.z*s.z*1.6,0,7);g.fill();
+      if(s.z>.5)near.push([x,y,s.p]);
     }
-    g.strokeStyle="#fff";g.lineWidth=.7;
-    const line=(a,b,d,max,k)=>{if(d<max){g.globalAlpha=(1-d/max)*k;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()}};
+    // 近い星3つまでと結び、三角の面をうっすら塗り、ときどき線を光が走る
+    g.strokeStyle=g.fillStyle="#fff";g.lineWidth=.8;
+    const done=new Set(),seg=(a,b)=>{g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()};
     near.forEach((p,i)=>{
-      for(let j=i+1;j<near.length;j++)line(p,near[j],Math.hypot(p[0]-near[j][0],p[1]-near[j][1]),100,.3);
-      line(p,[px,py],Math.hypot(p[0]-px,p[1]-py),170,.75);
+      const close=[];
+      for(let j=0;j<near.length;j++){const d=Math.hypot(p[0]-near[j][0],p[1]-near[j][1]);if(j!==i&&d<120)close.push([d,j])}
+      close.sort((a,b)=>a[0]-b[0]);
+      if(close.length>1&&close[1][0]<80){
+        const a=near[close[0][1]],b=near[close[1][1]];
+        g.globalAlpha=.04*(1-close[1][0]/80);g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.fill();
+      }
+      for(const [d,j] of close.slice(0,3)){
+        const key=i<j?i*1000+j:j*1000+i;if(done.has(key))continue;done.add(key);
+        const k=1-d/120,q=near[j];
+        g.globalAlpha=k*.4;seg(p,q);
+        if(key%7===0){const u=(t/1800+p[2])%1;g.globalAlpha=k*Math.sin(u*3.1416);g.beginPath();g.arc(p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u,1.5,0,7);g.fill()}
+      }
     });
-    if(!still&&shots.length<3&&rnd()<dt*.7)shots.push({x:rnd()*w*.9-w*.1,y:rnd()*h*.5,v:600+rnd()*600,age:0});
+    // 指やマウスの周りは、蜘蛛の巣のようにつながる（ふわっと現れる）
+    pa+=((px<0?0:1)-pa)*.06;
+    if(px>=0){
+      const web=near.map(p=>[Math.hypot(p[0]-px,p[1]-py),p]).filter(x=>x[0]<110).sort((a,b)=>a[0]-b[0]).slice(0,9).map(x=>x[1])
+        .sort((a,b)=>Math.atan2(a[1]-py,a[0]-px)-Math.atan2(b[1]-py,b[0]-px));
+      web.forEach((p,i)=>{
+        const k=pa*(1-Math.hypot(p[0]-px,p[1]-py)/110);
+        g.globalAlpha=k*.75;seg([px,py],p);g.globalAlpha=k*.45;seg(p,web[(i+1)%web.length]);
+      });
+      glow(g,px,py,28,pa*.22);
+    }
+    if(!still&&shots.length<3&&rnd()<dt*.25)shots.push({x:rnd()*w*.9-w*.1,y:rnd()*h*.5,v:600+rnd()*600,age:0});
     for(const s of shots){
       s.age+=dt;s.x+=s.v*dt;s.y+=s.v*.45*dt;
       const tx=s.x-s.v*.28,ty=s.y-s.v*.126,f=g.createLinearGradient(s.x,s.y,tx,ty);
@@ -310,7 +350,8 @@ $("save").onclick=async()=>{
   }
   size();addEventListener("resize",()=>{size();if(still)draw(0)});
   if(!still){
-    addEventListener("pointermove",e=>{px=e.clientX;py=e.clientY});
+    // 最初の演出中は反応しない
+    addEventListener("pointermove",e=>{if(document.body.classList.contains("intro"))return;px=e.clientX;py=e.clientY});
     for(const n of ["pointerup","pointercancel"])addEventListener(n,e=>{if(e.pointerType!=="mouse")px=py=-999});
   }
   if(still)draw(0);else requestAnimationFrame(draw);
@@ -547,5 +588,6 @@ if(window.IntersectionObserver){
 <script src="dm.js"></script>
 <script src="account.js"></script>
 <script src="extra.js"></script>
+<script src="backup.js"></script>
 </body>
 </html>

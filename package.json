@@ -1,4 +1,6 @@
 {
   "type": "module",
-  "dependencies": { "@netlify/blobs": "11.1.15" }
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" },
+  "dependencies": { "pg": "8.23.1" }
 }
